@@ -6,6 +6,8 @@ This MCP server provides intelligent search and discovery tools for the HiPEAC r
 
 - **get_metadata**: Discovery tool — returns valid IDs for topics, application areas, and institution types.
 - **search_members**: Find experts by topic, country, or institution.
+- **search_publications** / **search_member_publications**: Search research output across the network.
+- **get_events** / **search_event**: Browse conferences and search event activities.
 - **search_vision**: Semantic search in HiPEAC Vision strategic documents.
 
 ## Design Philosophy
@@ -28,6 +30,6 @@ The goal is to provide value that goes beyond what the REST API offers: contextu
 
 ## Pages
 
-- [[Integrations]] — Claude Desktop, VS Code, ChatGPT
+- [[Integrations]] — Claude Desktop, VS Code, and other clients
 - [[Tools]] — Detailed tool reference
-- [[Resources]] — MCP resources (planned)
+- [[Resources]] — MCP resources

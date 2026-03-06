@@ -1,8 +1,12 @@
-The HiPEAC MCP server is available at `https://mcp.hipeac.net` using the Streamable HTTP transport **only** (no legacy SSE support). Any MCP-compliant client can connect to this URL.
+Connect your AI assistant to the HiPEAC research network.
+
+**Server URL:** `https://mcp.hipeac.net`
+
+The server uses the **Streamable HTTP transport only** (no legacy SSE). Any MCP-compliant client can connect to the URL above.
 
 ## Claude Desktop
 
-Add this to your Claude Desktop configuration (`~/Library/Application Support/Claude/claude_desktop_config.json`):
+Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (create it if it does not exist) and add:
 
 ```json
 {
@@ -14,21 +18,25 @@ Add this to your Claude Desktop configuration (`~/Library/Application Support/Cl
 }
 ```
 
+Restart Claude Desktop and the HiPEAC tools will appear automatically.
+
 ## Visual Studio Code
 
-Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and select **MCP: Open User Configuration**, then add:
+Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **MCP: Open User Configuration**, and add:
 
 ```json
 {
   "servers": {
     "HiPEAC": {
       "type": "http",
-      "url": "https://mcp.hipeac.net/"
+      "url": "https://mcp.hipeac.net"
     }
   }
 }
 ```
 
-## ChatGPT / Other MCP Clients
+Alternatively, add the same block to a `.vscode/mcp.json` file in your workspace to share the configuration with your team.
 
-Point your client to `https://mcp.hipeac.net` — configuration varies by client but the URL is always the same.
+## Other MCP clients
+
+Point your client to `https://mcp.hipeac.net`. Configuration syntax varies by client but the URL is always the same. Refer to your client's documentation for how to add a Streamable HTTP MCP server.
