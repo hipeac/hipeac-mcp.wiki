@@ -4,21 +4,53 @@ Connect your AI assistant to the HiPEAC research network.
 
 The server uses the **Streamable HTTP transport only** (no legacy SSE). Any MCP-compliant client can connect to the URL above.
 
-## Claude Desktop
+## OpenClaw
 
-Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (create it if it does not exist) and add:
+OpenClaw is one of the easiest ways to connect the HiPEAC MCP server. Open your OpenClaw configuration and add the server under `mcp.servers` ([reference](https://docs.openclaw.ai/gateway/configuration-reference#mcp)):
 
 ```json
 {
-  "mcpServers": {
-    "HiPEAC": {
-      "url": "https://mcp.hipeac.net"
-    }
-  }
+  ...
+  "mcp": {
+      "sessionIdleTtlMs": 600000,
+      "servers": {
+          ...
+          "hipeac": {
+              "url": "https://mcp.hipeac.net",
+              "transport": "streamable-http"
+          },
+          ...
+      }
+  },
+  ...
 }
 ```
 
-Restart Claude Desktop and the HiPEAC tools will appear automatically.
+## Mistral Le Chat
+
+Mistral supports MCP servers for all users, including those on the free tier.
+
+In [Le Chat](https://chat.mistral.ai/), navigate to `Intelligence > Connectors > Add connector`. Enter the following details:
+
+- Connector title: HiPEAC
+- Connector server: `https://mcp.hipeac.net`
+
+## Claude.ai
+
+Claude supports MCP servers for all users, but only 1 custom connector on the free tier.
+
+On [Claude.ai](https://claude.ai/customize), navigate to `Customize > Connectors > Add custom connector`. Enter the following details:
+
+- Name: HiPEAC
+- Remote MCP server URL: `https://mcp.hipeac.net`
+
+## ChatGPT
+
+You can enable MCP servers on ChatGPT if you have a Pro, Plus, Business, Enterprise, or Education account. Follow the [OpenAI documentation](https://platform.openai.com/docs/guides/developer-mode) for instructions. Use the following parameter when setting up your custom connector:
+
+- The server URL is `https://mcp.hipeac.net`.
+
+HiPEAC's MCP server also works with OpenAI's Responses API when building autonomous agents.
 
 ## Visual Studio Code
 
@@ -39,4 +71,4 @@ Alternatively, add the same block to a `.vscode/mcp.json` file in your workspace
 
 ## Other MCP clients
 
-Point your client to `https://mcp.hipeac.net`. Configuration syntax varies by client but the URL is always the same. Refer to your client's documentation for how to add a Streamable HTTP MCP server.
+Use `https://mcp.hipeac.net` as server URL and `http` as protocol, following your agent/client instructions.

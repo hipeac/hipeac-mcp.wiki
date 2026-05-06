@@ -78,7 +78,7 @@ Returns ranked sessions, workshops, tutorials, and other activities with summari
 ### `search_vision`
 
 **Search HiPEAC Vision strategic documents.**
-Semantic search over the HiPEAC Vision reports (2025, 2026). Good for finding strategic insights, trends, and recommendations.
+FAISS-backed RAG semantic search over HiPEAC Vision documents. The tool embeds queries, retrieves the most relevant indexed chunks from the Vision vector indexes, and returns ranked article-level results. If no year is specified, the tool resolves the latest published Vision edition from the database and searches that edition. Explicit `year` or `years` parameters can target draft editions too.
 
 - **Inputs**:
   - `query`: Natural language query (keyword-rich, optimized for semantic similarity).
@@ -89,6 +89,10 @@ Semantic search over the HiPEAC Vision reports (2025, 2026). Good for finding st
 
 Each result includes a `resource_uri` of the form `hipeac://vision/{year}/{slug}`. Clients with resource support should read the full article via that URI. See [[Resources]] for details and fallback tools.
 
+> **Implementation note**: This tool uses retrieval only (FAISS vector search over indexed Vision chunks). It does not use an LLM generation step inside the tool itself.
+>
+> **Draft editions**: If a requested year is draft, results include `is_draft: true`. Clients should explicitly say that draft content may change.
+
 ### `get_vision_overview`
 
 **Fallback tool** — prefer the [`hipeac://vision/{year}`](Resources#hipeacvisionyear) resource when your client supports MCP resources.
@@ -96,7 +100,7 @@ Each result includes a `resource_uri` of the form `hipeac://vision/{year}/{slug}
 Retrieves the table of contents and download links for a HiPEAC Vision year.
 
 - **Inputs**:
-  - `year`: Vision year (default: 2025).
+  - `year`: Vision year. If omitted, the tool uses the latest published edition.
 
 ### `get_vision_article`
 
@@ -106,4 +110,6 @@ Retrieves the full markdown content of a HiPEAC Vision article. Use after `searc
 
 - **Inputs**:
   - `slug`: Article slug from a `search_vision` result.
-  - `year`: Vision year (default: 2025).
+  - `year`: Vision year. If omitted, the tool uses the latest published edition.
+
+When the requested edition is draft, the returned markdown includes an explicit draft notice.
