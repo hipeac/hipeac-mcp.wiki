@@ -4,10 +4,10 @@ This MCP server provides intelligent search and discovery tools for the HiPEAC r
 
 ### Tools
 
-- **get_metadata**: Discovery tool — returns valid IDs for topics, application areas, and institution types.
+- **get_metadata**: Discovery tool — returns valid IDs for topics, application areas, institution types, employment types, and career levels.
 - **search_members**: Find experts by topic, country, or institution.
-- **search_publications** / **search_member_publications**: Search research output across the network.
-- **get_events** / **search_event**: Browse conferences and search event activities.
+- **search_jobs** / **get_job**: Browse open positions at HiPEAC member institutions.
+- **get_events** / **search_event**: Browse conferences and summer schools, and search event activities.
 - **search_vision**: Semantic search in the latest published HiPEAC Vision edition by default, or explicitly requested draft/past editions.
 
 ## Design Philosophy
@@ -23,10 +23,8 @@ The goal is to provide value that goes beyond what the REST API offers: contextu
 
 ## Architecture
 
-- **Django ORM** for type-safe, composable database queries (read-only mode)
-- **Embedded models** — minimal model definitions mirroring main `hipeac` data structures
-- **Self-contained** — no runtime dependency on `hipeac` project
-- **Multi-layer write protection** — database, router, and model-level safeguards
+- **Read-only** — this server can only read HiPEAC data, never write to it, enforced at multiple independent levels so a bug can't turn a read into a write.
+- **Self-contained** — no runtime dependency on the main `hipeac` project; it connects directly to the database.
 
 ## Pages
 

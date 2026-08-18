@@ -5,9 +5,9 @@ The server exposes the following MCP tools. All tools are read-only.
 ### `get_metadata`
 
 **Retrieve structured metadata.**
-This is the **discovery tool**. Call this first to get IDs for topics, application areas, and institution types. These IDs are required for filtering in other tools.
+This is the **discovery tool**. Call this first to get IDs for topics, application areas, institution types, employment types, and career levels. These IDs are required for filtering in other tools.
 
-> **Typical agent workflow**: Call `get_metadata` once to discover valid IDs, then use those IDs as filter parameters in `search_members` or other tools. The tool descriptions already guide agents through this pattern.
+> **Typical agent workflow**: Call `get_metadata` once to discover valid IDs, then use those IDs as filter parameters in `search_members`, `search_jobs`, or other tools. The tool descriptions already guide agents through this pattern.
 
 ### `search_members`
 
@@ -15,41 +15,37 @@ This is the **discovery tool**. Call this first to get IDs for topics, applicati
 Find researchers and industry experts in the HiPEAC network.
 
 - **Inputs**:
-  - `query`: Text search (name, email, institution).
+  - `query`: Text search (name, email) — not for research topics or areas.
   - `topic_ids`: List of research topic IDs (from `get_metadata`).
   - `application_area_ids`: List of application area IDs.
   - `countries`: ISO country codes.
-  - `institution_type_ids`: Institution IDs.
+  - `institution_type_ids`: Institution type IDs.
   - `membership_types`: Filter by membership status.
+  - `limit`: Max results (default: 50, max: 100).
 
-## Publications
+## Jobs
 
-### `search_publications`
+### `search_jobs`
 
-**Search publications across the HiPEAC network.**
-Find research output by keyword across all member publications. Returns matching papers with abstracts, keywords, TLDR summaries (from Semantic Scholar when available), and — crucially — `hipeac_members`: the usernames of HiPEAC members who authored each paper.
-
-- **Inputs**:
-  - `query`: Keywords to search in titles, abstracts, and keywords.
-  - `year`: Optional year filter.
-  - `limit`: Max results (default: 20, max: 100).
-
-- **Enrichment sources**: Publications may be enriched from **OpenAlex** (abstracts, author-specified keywords) and/or **Semantic Scholar** (ML-classified fields of study, TLDR summaries, citation counts). The `enrichment_sources` field lists which sources contributed data.
-
-> **Agent workflow**: Use `search_publications` to find who works on a topic, then `search_members` for their full profiles, or `search_vision` to compare with strategic priorities.
-
-### `search_member_publications`
-
-**Get a specific member's publications.**
-Retrieve all publications for a member, optionally filtered by keyword or year.
+**Search open positions at HiPEAC member institutions.**
+Returns job summaries with a truncated description preview — use `get_job` for the full text.
 
 - **Inputs**:
-  - `username`: The member's username (e.g., `"kdbosche"`).
-  - `query`: Optional keyword filter on titles/abstracts/keywords.
-  - `year`: Optional year filter.
-  - `limit`: Max results (default: 20, max: 100).
+  - `query`: Text search (job title, description, location, institution name).
+  - `topic_ids`: List of research topic IDs (from `get_metadata`).
+  - `application_area_ids`: List of application area IDs.
+  - `employment_type_id`: Employment type ID (from `get_metadata`).
+  - `career_level_ids`: List of career level IDs (from `get_metadata`).
+  - `countries`: ISO country codes.
+  - `include_expired`: Include jobs past their application deadline (default: false).
+  - `limit`: Max results (default: 20, max: 50).
 
-> **Agent workflow**: Use `search_member_publications` to understand a member's research, then `search_vision` to assess alignment with HiPEAC strategic themes.
+### `get_job`
+
+**Retrieve one job posting with its full description.**
+
+- **Inputs**:
+  - `job_id`: Job ID from a `search_jobs` result.
 
 ## Events
 
@@ -58,7 +54,10 @@ Retrieve all publications for a member, optionally filtered by keyword or year.
 **List available HiPEAC events.**
 Returns conferences and ACACES summer schools with their IDs, names, dates, and locations. Call this first to get valid event IDs for `search_event`.
 
-- **Inputs**: none.
+- **Inputs**:
+  - `event_type`: `'conference'` or `'acaces'`. Omit for both.
+  - `year`: Filter to events starting in this year.
+  - `limit`: Max results (default: 20, max: 50).
 
 ### `search_event`
 
@@ -78,20 +77,19 @@ Returns ranked sessions, workshops, tutorials, and other activities with summari
 ### `search_vision`
 
 **Search HiPEAC Vision strategic documents.**
-FAISS-backed RAG semantic search over HiPEAC Vision documents. The tool embeds queries, retrieves the most relevant indexed chunks from the Vision vector indexes, and returns ranked article-level results. If no year is specified, the tool resolves the latest published Vision edition from the database and searches that edition. Explicit `year` or `years` parameters can target draft editions too.
+Semantic search over HiPEAC Vision documents — describe what you're looking for in plain language and get back the most relevant articles, ranked by relevance. If no year is specified, the tool resolves the latest published Vision edition from the database and searches that edition. Explicit `year` or `years` parameters can target draft editions too.
 
 - **Inputs**:
   - `query`: Natural language query (keyword-rich, optimized for semantic similarity).
   - `queries`: Up to 2 additional query variants for multi-angle search.
-  - `year`: Specific year to search (e.g., 2025).
+  - `year`: Specific year to search (e.g., 2026).
   - `years`: List of years to search and compare.
-  - `limit`: Max results (default: 4, max: 5).
 
 Each result includes a `resource_uri` of the form `hipeac://vision/{year}/{slug}`. Clients with resource support should read the full article via that URI. See [[Resources]] for details and fallback tools.
 
-> **Implementation note**: This tool uses retrieval only (FAISS vector search over indexed Vision chunks). It does not use an LLM generation step inside the tool itself.
->
 > **Draft editions**: If a requested year is draft, results include `is_draft: true`. Clients should explicitly say that draft content may change.
+>
+> **Weak matches**: If nothing scores above the confident-match threshold, the tool returns lower-confidence results anyway (flagged `is_fallback: true`) rather than nothing, so the model has something to reason from.
 
 ### `get_vision_overview`
 
