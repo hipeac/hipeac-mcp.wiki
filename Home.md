@@ -6,9 +6,11 @@ This MCP server provides intelligent search and discovery tools for the HiPEAC r
 
 - **get_metadata**: Discovery tool — returns valid IDs for topics, application areas, institution types, employment types, and career levels.
 - **search_members**: Find experts by topic, country, or institution.
-- **search_jobs** / **get_job**: Browse open positions at HiPEAC member institutions.
-- **get_events** / **search_event**: Browse conferences and summer schools, and search event activities.
-- **search_vision**: Semantic search in the latest published HiPEAC Vision edition by default, or explicitly requested draft/past editions.
+- **search_jobs → get_job**: Browse open positions at HiPEAC member institutions, then fetch full details for one.
+- **get_events → search_event**: List conferences and summer schools, then search activities within one.
+- **search_vision → get_vision_article**: Semantic search across HiPEAC Vision editions, then fetch a full article.
+
+Each `→` pair reflects the required call order: the first tool discovers valid IDs or candidates, the second fetches full detail using an ID from the first. See [[Tools]] for the complete reference.
 
 ## Design Philosophy
 
@@ -28,6 +30,6 @@ The goal is to provide value that goes beyond what the REST API offers: contextu
 
 ## Pages
 
-- [[Integrations]] — Claude.ai, Mistral Le Chat, ChatGPT, VS Code, and other clients
+- [[Integrations]] — Claude.ai, Mistral Vibe, ChatGPT, VS Code, and other clients
 - [[Tools]] — Detailed tool reference
 - [[Resources]] — MCP resources

@@ -26,14 +26,11 @@ OpenClaw is one of the easiest ways to connect the HiPEAC MCP server. Open your 
 }
 ```
 
-## Mistral Le Chat
+## Mistral Vibe
 
-Mistral supports MCP servers for all users, including those on the free tier.
+Mistral Vibe (formerly Le Chat) supports MCP servers for all users, including those on the free tier.
 
-In [Le Chat](https://chat.mistral.ai/), navigate to `Intelligence > Connectors > Add connector`. Enter the following details:
-
-- Connector title: HiPEAC
-- Connector server: `https://mcp.hipeac.net`
+Add HiPEAC as a custom connector in [Vibe](https://chat.mistral.ai/) with `https://mcp.hipeac.net` as the server URL. Mistral has been restructuring connector management since the Vibe rebrand, so follow [Mistral's own connector docs](https://docs.mistral.ai/studio/connectors) for the current setup steps rather than a menu path that may drift.
 
 ## Claude.ai
 
