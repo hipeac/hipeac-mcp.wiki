@@ -4,33 +4,11 @@ Connect your AI assistant to the HiPEAC research network.
 
 The server uses the **Streamable HTTP transport only** (no legacy SSE). Any MCP-compliant client can connect to the URL above.
 
-## OpenClaw
-
-OpenClaw is one of the easiest ways to connect the HiPEAC MCP server. Open your OpenClaw configuration and add the server under `mcp.servers` ([reference](https://docs.openclaw.ai/gateway/configuration-reference#mcp)):
-
-```json
-{
-  ...
-  "mcp": {
-      "sessionIdleTtlMs": 600000,
-      "servers": {
-          ...
-          "hipeac": {
-              "url": "https://mcp.hipeac.net",
-              "transport": "streamable-http"
-          },
-          ...
-      }
-  },
-  ...
-}
-```
-
 ## Mistral Vibe
 
 Mistral Vibe (formerly Le Chat) supports MCP servers for all users, including those on the free tier.
 
-Add HiPEAC as a custom connector in [Vibe](https://chat.mistral.ai/) with `https://mcp.hipeac.net` as the server URL. Mistral has been restructuring connector management since the Vibe rebrand, so follow [Mistral's own connector docs](https://docs.mistral.ai/studio/connectors) for the current setup steps rather than a menu path that may drift.
+Add HiPEAC as a custom connector in [Vibe](https://chat.mistral.ai/) with `https://mcp.hipeac.net` as the server URL.
 
 ## Claude.ai
 
@@ -68,4 +46,4 @@ Alternatively, add the same block to a `.vscode/mcp.json` file in your workspace
 
 ## Other MCP clients
 
-Use `https://mcp.hipeac.net` as server URL and `http` as protocol, following your agent/client instructions.
+Any client that supports the Streamable HTTP transport (e.g. Hermes) can connect the same way: register `https://mcp.hipeac.net` as the server URL with `http`/`streamable-http` as the transport, following your client's own configuration instructions — most follow the same shape as the [Visual Studio Code](#visual-studio-code) example above.
