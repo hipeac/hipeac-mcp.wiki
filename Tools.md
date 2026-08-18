@@ -49,27 +49,27 @@ Returns job summaries with a truncated description preview — use `get_job` for
 
 ## Events
 
-### `get_events`
+### `list_events`
 
 **List available HiPEAC events.**
-Returns conferences and ACACES summer schools with their IDs, names, dates, and locations. Call this first to get valid event IDs for `search_event`.
+Returns conferences and ACACES summer schools with their IDs, names, dates, and locations. Call this first to get valid event IDs for `search_in_event`.
 
 - **Inputs**:
   - `event_type`: `'conference'` or `'acaces'`. Omit for both.
   - `year`: Filter to events starting in this year.
   - `limit`: Max results (default: 20, max: 50).
 
-### `search_event`
+### `search_in_event`
 
-**Search activities within a HiPEAC event using semantic search.**
-Returns ranked sessions, workshops, tutorials, and other activities with summaries, speakers or organizers, and content previews.
+**Search within one HiPEAC event using semantic search** — not across multiple events.
+Searches everything indexed for a single event: its overview/schedule and its individual activities (keynotes, courses, workshops). Returns ranked results with summaries, speakers or organizers, and content previews.
 
-> **IMPORTANT**: Call `get_events` first to retrieve valid event IDs.
+> **IMPORTANT**: Call `list_events` first to retrieve a valid event ID.
 
 - **Inputs**:
   - `query`: Primary keyword-rich search query optimized for semantic similarity.
   - `queries`: Up to 2 additional query variants for multi-angle search.
-  - `event_id`: Event ID from `get_events` (defaults to the latest conference).
+  - `event_id`: Event ID from `list_events` (defaults to the latest conference).
   - `limit`: Max results (default: 5, max: 10).
 
 ## Vision
